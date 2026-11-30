@@ -1,5 +1,7 @@
 # MacroMate
 
+[![CI](https://github.com/ArdaBerkayGurbuz/MacroMate/actions/workflows/ci.yml/badge.svg)](https://github.com/ArdaBerkayGurbuz/MacroMate/actions/workflows/ci.yml)
+
 MacroMate is a macro and nutrition tracker built with Expo (Expo Router, TypeScript).
 You log what you eat, see today's calories and macros (protein, carbs, fat) against
 your targets, and look back at your history.
@@ -23,14 +25,19 @@ Then press `w` for the web version, or scan the QR code with Expo Go on your pho
 
 ## Scripts
 
-| Command           | What it does                                  |
-| ----------------- | --------------------------------------------- |
-| `npm start`       | Start the Expo dev server                     |
-| `npm run web`     | Start the dev server and open the web version |
-| `npm run android` | Start the dev server for Android              |
-| `npm run ios`     | Start the dev server for iOS                  |
-| `npm run lint`    | Run ESLint (with Prettier rules)              |
-| `npm run format`  | Format all files with Prettier                |
+| Command             | What it does                                  |
+| ------------------- | --------------------------------------------- |
+| `npm start`         | Start the Expo dev server                     |
+| `npm run web`       | Start the dev server and open the web version |
+| `npm run android`   | Start the dev server for Android              |
+| `npm run ios`       | Start the dev server for iOS                  |
+| `npm run lint`      | Run ESLint (with Prettier rules)              |
+| `npm run format`    | Format all files with Prettier                |
+| `npm run typecheck` | Type-check the project with `tsc --noEmit`    |
+| `npm test`          | Run the Jest tests                            |
+
+Every push and pull request runs lint, typecheck and tests on GitHub Actions
+(`.github/workflows/ci.yml`).
 
 ## Project structure
 
