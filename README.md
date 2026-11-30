@@ -1,0 +1,47 @@
+# MacroMate
+
+MacroMate is a macro and nutrition tracker built with Expo (Expo Router, TypeScript).
+You log what you eat, see today's calories and macros (protein, carbs, fat) against
+your targets, and look back at your history.
+
+It is a learning project: the goal is a small but complete app with linting, tests,
+CI and automated web/Android releases.
+
+## Getting started
+
+Requirements: Node.js 20 or newer, npm.
+
+```bash
+git clone https://github.com/ArdaBerkayGurbuz/MacroMate.git
+cd MacroMate
+npm ci
+cp .env.example .env   # optional, only if you need environment variables
+npm start
+```
+
+Then press `w` for the web version, or scan the QR code with Expo Go on your phone.
+
+## Scripts
+
+| Command           | What it does                                  |
+| ----------------- | --------------------------------------------- |
+| `npm start`       | Start the Expo dev server                     |
+| `npm run web`     | Start the dev server and open the web version |
+| `npm run android` | Start the dev server for Android              |
+| `npm run ios`     | Start the dev server for iOS                  |
+| `npm run lint`    | Run ESLint (with Prettier rules)              |
+| `npm run format`  | Format all files with Prettier                |
+
+## Project structure
+
+```
+app/          Screens and navigation (Expo Router, file-based routes)
+  (tabs)/     The four main tabs: Today, Add, History, Settings
+components/   Reusable UI components
+constants/    Shared constants (colors, etc.)
+assets/       Images and fonts
+```
+
+## License
+
+[MIT](LICENSE)
