@@ -12,19 +12,31 @@ export default function TabLayout() {
     <Tabs screenOptions={{ tabBarActiveTintColor: '#16a34a' }}>
       <Tabs.Screen
         name="index"
-        options={{ title: 'Bugün', tabBarIcon: ({ color }) => <TabIcon name="home" color={color} /> }}
+        options={{
+          title: 'Bugün',
+          tabBarIcon: ({ color }) => <TabIcon name="home" color={color} />,
+        }}
       />
       <Tabs.Screen
         name="add"
-        options={{ title: 'Ekle', tabBarIcon: ({ color }) => <TabIcon name="plus-circle" color={color} /> }}
+        options={{
+          title: 'Ekle',
+          tabBarIcon: ({ color }) => <TabIcon name="plus-circle" color={color} />,
+        }}
       />
       <Tabs.Screen
         name="history"
-        options={{ title: 'Geçmiş', tabBarIcon: ({ color }) => <TabIcon name="history" color={color} /> }}
+        options={{
+          title: 'Geçmiş',
+          tabBarIcon: ({ color }) => <TabIcon name="history" color={color} />,
+        }}
       />
       <Tabs.Screen
         name="settings"
-        options={{ title: 'Ayarlar', tabBarIcon: ({ color }) => <TabIcon name="cog" color={color} /> }}
+        options={{
+          title: 'Ayarlar',
+          tabBarIcon: ({ color }) => <TabIcon name="cog" color={color} />,
+        }}
       />
     </Tabs>
   );
