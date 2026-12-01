@@ -1,0 +1,62 @@
+name: Deploy web
+
+# Builds the static web version and publishes it to GitHub Pages:
+# https://ardaberkaygurbuz.github.io/MacroMate/
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # allows a manual run from the Actions tab
+
+# upload-pages-artifact / deploy-pages need these; nothing else is granted.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Only one deploy at a time. A running deploy is not cancelled, so a
+# half-published site never goes live; the newer one waits its turn.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Export web build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Export static web build
+        run: npm run export:web
+
+      # Jekyll ignores folders that start with "_", which would drop dist/_expo
+      # (where the JS and CSS bundles live). This empty file turns Jekyll off.
+      - name: Disable Jekyll
+        run: touch dist/.nojekyll
+
+      # GitHub Pages serves 404.html for unknown URLs; use the app's own page.
+      - name: Add 404 page
+        run: cp "dist/+not-found.html" dist/404.html
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+
+  deploy:
+    name: Publish to GitHub Pages
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
